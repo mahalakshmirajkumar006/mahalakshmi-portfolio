@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahalakshmi R | VLSI &amp; ECE Portfolio</title>
+  <meta name="description" content="Mahalakshmi R — Electronics & Communication Engineering student, aspiring VLSI Engineer, published patent innovator, and embedded systems builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/kenoky" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/fonarto" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/bastliga-one" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/coffekan" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- SVG filter for granular heading erosion effect -->
+  <svg class="svg-filters" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="prop-erode-filter" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence id="prop-turb" type="fractalNoise" baseFrequency="0.055 0.0688" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap id="prop-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Subtle 22px dotted grid grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Fullscreen vector ink velocity trail canvas -->
+  <canvas id="ink-canvas" class="ink-canvas" aria-hidden="true"></canvas>
+
+  <!-- Exact context-aware custom tool cursor (pen / add / drop + swatch) -->
+  <div id="custom-cursor" class="cursor" data-tool="pen" aria-hidden="true">
+    <span class="cursor-tool" data-tool="pen"><i></i></span>
+    <span class="cursor-tool" data-tool="add"><i></i></span>
+    <span class="cursor-tool" data-tool="drop"><i></i></span>
+    <span id="cursor-swatch" class="cursor-swatch">
+      <b class="swatch-box" id="swatch-dot"></b>
+      <span id="swatch-hex">#FF3B12</span>
+    </span>
+  </div>
+
+  <!-- Fixed continuous red guiding thread spanning intro -> end knot -->
+  <svg id="thread-layer" class="thread-layer" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <g id="thread-doc-group">
+      <path id="thread-glow-path" class="thread-glow-path" d="" />
+      <path id="thread-main-path" class="thread-main-path" d="" />
+      <circle id="thread-head-ring" class="thread-head-ring" cx="-100" cy="-100" r="12" />
+      <circle id="thread-head" class="thread-head" cx="-100" cy="-100" r="5" />
+    </g>
+  </svg>
+
+  <!-- =========================================================
+       INTRO SIGNATURE PRELOADER (Exact per-letter Bastliga One draw)
+       ========================================================= -->
+  <div id="site-loader" class="site-loader" role="dialog" aria-label="Intro Signature" aria-modal="true">
+    <div class="loader-inner">
+      <svg id="loader-signature" class="loader-signature" viewBox="0 0 1180 320" fill="none" aria-hidden="true">
+        <text id="sig-measure-text" class="sig-measure-text" x="590" y="180" text-anchor="middle" opacity="0">Mahalakshmi R</text>
+        <g id="sig-letters-layer"></g>
+        <path id="sig-flourish" class="sig-flourish" d="M 180 248 C 420 226, 740 220, 1000 240" />
+        <circle id="loader-pen" class="loader-pen" cx="-40" cy="-40" r="3.4" />
+      </svg>
+      <p class="loader-sub">
+        <span>ECE STUDENT &middot; ASPIRING VLSI ENGINEER &middot; PORTFOLIO</span>
+        <span class="anim-cursor" aria-hidden="true"></span>
+      </p>
+    </div>
+    <button type="button" id="skip-intro-btn" class="loader-skip">SKIP INTRO &rarr;</button>
+  </div>
+
+  <!-- =========================================================
+       FIXED SITE HEADER
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark" aria-label="Mahalakshmi R home">
+      <span class="brand-monogram">MR</span>
+      <span class="brand-name">MAHALAKSHMI R</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#capabilities">CAPABILITIES</a>
+      <a href="#works">PROJECTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#certifications">CERTIFICATIONS</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#contact">CONTACT</a>
+      <button type="button" class="nav-resume" id="open-resume-nav">RESUME</button>
+    </nav>
+
+    <button type="button" class="mob-menu-btn" id="mob-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation">
+    <a href="#capabilities">CAPABILITIES</a>
+    <a href="#works">PROJECTS</a>
+    <a href="#about">ABOUT</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#certifications">CERTIFICATIONS</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#contact">CONTACT</a>
+    <button type="button" id="open-resume-mob" class="mob-resume-btn">RESUME</button>
+  </nav>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="main-content">
+
+    <!-- HERO SECTION (DARK #050505) -->
+    <section id="hero" class="section-dark hero-section">
+      <svg class="hero-thread-back" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M -40 210 C 210 140, 390 420, 680 350 C 920 290, 1140 160, 1480 280" />
+      </svg>
+
+      <div class="hero-inner">
+        <div class="hero-kicker-row">
+          <div class="hero-sig-wrap" id="hero-sig-wrap">
+            <span class="hero-sig">Mahalakshmi R</span>
+            <svg class="hero-sig-flourish" viewBox="0 0 280 24" aria-hidden="true">
+              <path d="M 4 15 C 74 4, 184 22, 274 9" />
+            </svg>
+          </div>
+          <p class="mono-tag hero-role-tag">ELECTRONICS &amp; COMMUNICATION ENGINEER &middot; TRICHY, IN</p>
+        </div>
+
+        <h1 class="hero-title propagande-heading">
+          <span>I DESIGN</span>
+          <span>SYSTEMS</span>
+          <span>FOR <em class="sig-inline">silicon.</em></span>
+        </h1>
+
+        <div class="hero-bottom-row">
+          <p class="hero-lead" id="hero-bio-text">
+            Third-year Electronics &amp; Communication Engineering student passionate about VLSI Design, Semiconductor Technology, Embedded Systems, IoT, and Robotics — transforming ideas into practical engineering solutions.
+          </p>
+          <a href="#capabilities" class="hero-thread-cta">
+            SCROLL TO FOLLOW THE THREAD &darr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // CAPABILITIES (BEIGE #f1eee6) -->
+    <section id="capabilities" class="section-beige cap-section" data-cursor-theme="light">
+      <div class="section-container">
+        <div class="cap-top-grid">
+          <div class="cap-copy">
+            <p class="mono-tag section-kicker">01 // INTENT &middot; SILICON &middot; SYSTEM</p>
+            <h2 class="display-h2 propagande-heading">
+              I MAKE<br />IDEAS FEEL<br /><em class="sig-inline">tangible.</em>
+            </h2>
+            <p class="cap-intro-note">
+              From transistor-level schematics and RTL simulation to sensorless motor diagnostics, biosensing microfluidics, and automated microcontroller hardware.
+            </p>
+          </div>
+
+          <div class="intent-diagram" id="intent-diagram" data-thread-anchor="intent-box" data-anchor-x="0.5" data-anchor-y="0.06">
+            <div class="intent-top-node">
+              <span class="intent-bulb" aria-hidden="true"></span>
+              <span class="mono-tag">INTENT</span>
+            </div>
+            <h3 class="intent-heading">CAPABILITIES</h3>
+            <div class="waypoints-grid" id="waypoints-grid">
+              <div class="wp-ring"><i></i><span>VLSI DESIGN</span></div>
+              <div class="wp-ring"><i></i><span>VERILOG HDL</span></div>
+              <div class="wp-ring"><i></i><span>VIVADO</span></div>
+              <div class="wp-ring"><i></i><span>VIRTUOSO</span></div>
+              <div class="wp-ring"><i></i><span>MATLAB</span></div>
+              <div class="wp-ring"><i></i><span>PYTHON / C</span></div>
+              <div class="wp-ring"><i></i><span>EMBEDDED / IOT</span></div>
+              <div class="wp-ring"><i></i><span>BIOSENSORS</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-bands">
+          <article class="cap-band">
+            <span class="mono-tag cap-band-num">01 / VLSI &amp; HDL</span>
+            <h3>Chip &amp; Digital Logic</h3>
+            <p>Digital controller specification, Verilog HDL coding, simulation, testbenches, and FPGA signal processing foundations.</p>
+          </article>
+          <article class="cap-band">
+            <span class="mono-tag cap-band-num">02 / EMBEDDED</span>
+            <h3>Microcontrollers</h3>
+            <p>ESP32, PIC16, and Arduino architectures powering closed-loop automation, relay actuation, and low-power sensing.</p>
+          </article>
+          <article class="cap-band">
+            <span class="mono-tag cap-band-num">03 / SENSING &amp; IOT</span>
+            <h3>Intelligent Systems</h3>
+            <p>Sensorless VFD predictive maintenance, scalp sweat biosensing arrays, pressure feedback pipelines, and moisture automation.</p>
+          </article>
+          <article class="cap-band">
+            <span class="mono-tag cap-band-num">04 / SOFTWARE</span>
+            <h3>Engineering Stack</h3>
+            <p>Python, C, Java, MATLAB / Simulink, Cadence Virtuoso, and Xilinx Vivado bridging code with physical silicon.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // SELECTED WORKS — 3D PAPER ROLL (DARK #050505) -->
+    <section id="works" class="works-roll-section section-dark" data-cursor-theme="dark">
+      <!-- Outer-section thread anchors (NOT inside sticky!) so line snakes wide across full 360vh -->
+      <span class="thread-outer-anchor" id="anchor-works-top" style="position:absolute;left:0;right:0;top:14%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <span class="thread-outer-anchor" id="anchor-works-mid" style="position:absolute;left:0;right:0;top:50%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <span class="thread-outer-anchor" id="anchor-works-bot" style="position:absolute;left:0;right:0;top:88%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <div class="works-sticky">
+        <!-- Background monumental marquee -->
+        <div class="roll-marquee" aria-hidden="true">
+          <div class="roll-marquee-track" id="roll-marquee-track">
+            <span>MOTOSURE AI &mdash; SENSORLESS PREDICTIVE MAINTENANCE &middot; AI &middot; EMBEDDED &middot; INDUSTRIAL &middot;&nbsp;</span>
+            <span>MOTOSURE AI &mdash; SENSORLESS PREDICTIVE MAINTENANCE &middot; AI &middot; EMBEDDED &middot; INDUSTRIAL &middot;&nbsp;</span>
+          </div>
+        </div>
+
+        <!-- Top roll bar -->
+        <div class="roll-top-bar">
+          <span class="mono-tag roll-kicker">02 // SELECTED WORKS &middot; PAPER ROLL</span>
+          <span class="mono-tag roll-hint">SCROLL TO UNROLL &middot; HOVER SHEET TO PEEL &middot; CLICK TO INSPECT</span>
+        </div>
+
+        <!-- Three.js 3D Curved Helical Paper Roll Canvas -->
+        <div class="paper-roll-wrap" id="paper-roll-wrap" data-cursor-theme="drop">
+          <canvas id="paper-roll-canvas" aria-label="Interactive 3D helical paper roll showcasing published patents and engineering projects"></canvas>
+        </div>
+
+        <!-- Bottom roll HUD -->
+        <div class="roll-bottom-bar">
+          <div class="roll-active-meta">
+            <span class="mono-tag roll-active-cat" id="roll-active-cat">01 / PUBLISHED PATENT</span>
+            <h2 class="roll-active-title" id="roll-active-title">MOTOSURE AI</h2>
+          </div>
+
+          <div class="roll-progress-wrap">
+            <span class="mono-tag roll-counter" id="roll-counter">01/05</span>
+            <div class="roll-cells" id="roll-cells" role="tablist" aria-label="Select project"></div>
+          </div>
+
+          <button type="button" class="roll-view-btn" id="roll-view-btn">[VIEW PROJECT]</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // HUMAN IMPRINT / ABOUT (BEIGE #f1eee6) -->
+    <section id="about" class="section-beige about-section" data-cursor-theme="light">
+      <!-- Outer-section right-side thread anchor so line sweeps wide across About (LEFT -> FAR RIGHT -> LEFT) -->
+      <span class="thread-outer-anchor" id="anchor-about-right" style="position:absolute;left:0;right:0;top:52%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <div class="section-container">
+        <p class="mono-tag section-kicker">03 // HUMAN IMPRINT</p>
+
+        <div class="about-grid">
+          <!-- Left: Chamfered Film-Strip Frame with Eyedropper Resonance -->
+          <div class="about-frame-col">
+            <div class="editorial-banner-wrap" id="portrait-frame" data-thread-anchor="about-frame" data-anchor-x="0.5" data-anchor-y="0.08" data-cursor-theme="drop">
+              <span class="banner-corner-accent" aria-hidden="true"></span>
+              <div class="film-sprockets" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div class="portrait-viewport" id="portrait-viewport">
+                <svg class="portrait-art-svg" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" aria-label="Mahalakshmi R Silicon Wafer Monogram Portrait">
+                  <defs>
+                    <radialGradient id="waferGlow" cx="50%" cy="44%" r="55%">
+                      <stop offset="0%" stop-color="#ff3b12" stop-opacity="0.42" />
+                      <stop offset="55%" stop-color="#3c1b18" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#141414" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="dieMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f1eee6" stop-opacity="0.92" />
+                      <stop offset="50%" stop-color="#ff3b12" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#aaa79f" stop-opacity="0.45" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="320" height="400" fill="#171615" />
+                  <rect width="320" height="400" fill="url(#waferGlow)" />
+                  <!-- Precision silicon die reticle grid -->
+                  <g stroke="rgba(241,238,230,0.08)" stroke-width="1">
+                    <line x1="0" y1="80" x2="320" y2="80" />
+                    <line x1="0" y1="160" x2="320" y2="160" />
+                    <line x1="0" y1="240" x2="320" y2="240" />
+                    <line x1="0" y1="320" x2="320" y2="320" />
+                    <line x1="80" y1="0" x2="80" y2="400" />
+                    <line x1="160" y1="0" x2="160" y2="400" />
+                    <line x1="240" y1="0" x2="240" y2="400" />
+                  </g>
+                  <!-- Concentric silicon wafer rings -->
+                  <circle cx="160" cy="182" r="108" fill="#11100f" stroke="rgba(241,238,230,0.22)" stroke-width="1.2" />
+                  <circle cx="160" cy="182" r="94" fill="none" stroke="url(#dieMetal)" stroke-width="1.4" stroke-dasharray="14 8" />
+                  <circle cx="160" cy="182" r="72" fill="#1c1918" stroke="#ff3b12" stroke-opacity="0.72" stroke-width="1.2" />
+                  <!-- Die bond pads -->
+                  <rect x="116" y="138" width="88" height="88" fill="none" stroke="rgba(241,238,230,0.45)" stroke-width="1" />
+                  <line x1="160" y1="54" x2="160" y2="112" stroke="#ff3b12" stroke-width="1.4" />
+                  <line x1="160" y1="252" x2="160" y2="310" stroke="#ff3b12" stroke-width="1.4" />
+                  <line x1="36" y1="182" x2="88" y2="182" stroke="rgba(241,238,230,0.38)" stroke-width="1.2" />
+                  <line x1="232" y1="182" x2="284" y2="182" stroke="rgba(241,238,230,0.38)" stroke-width="1.2" />
+                  <!-- Subtle architectural wafer cross-traces -->
+                  <path d="M90 112 L116 138 M230 112 L204 138 M90 252 L116 226 M230 252 L204 226" stroke="rgba(255,59,18,0.55)" stroke-width="1.2" />
+                  <!-- Center script monogram -->
+                  <text x="160" y="198" text-anchor="middle" font-family="'Coffekan', cursive" font-size="72" fill="#f1eee6">MR</text>
+                  <text x="160" y="294" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" letter-spacing="3.5" fill="rgba(241,238,230,0.72)">B.E. ECE &middot; VLSI</text>
+                  <text x="160" y="346" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" letter-spacing="2.8" fill="#ff3b12">KRCT &middot; TRICHY</text>
+                </svg>
+                <div class="studio-rim-vignette" aria-hidden="true"></div>
+                <span class="frame-stamp">MR // 01</span>
+              </div>
+              <div class="frame-footer">
+                <span>FRAME 01 &middot; MAHALAKSHMI R &middot; TRICHY, TAMIL NADU</span>
+              </div>
+            </div>
+            <p class="mono-tag frame-hint">HOVER FRAME // KINETIC RESONANCE</p>
+          </div>
+
+          <!-- Right: Editorial Heading + 01-04 Hairline Rows -->
+          <div class="about-copy-col">
+            <h2 class="display-h2 propagande-heading">
+              FROM TRICHY TO<br />SCALABLE<br /><em class="sig-inline">silicon.</em>
+            </h2>
+
+            <div class="principles-list" id="about-principles">
+              <!-- Populated from data.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // SKILLS — Z-DEPTH FLY-FORWARD DECK (DARK #050505) -->
+    <section id="skills" class="forward-deck-section section-dark" data-deck-id="skills" data-cursor-theme="dark">
+      <!-- Outer-section thread anchors so line weaves wide across the full 280vh runway -->
+      <span class="thread-outer-anchor" id="anchor-skills-top" style="position:absolute;left:0;right:0;top:18%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <span class="thread-outer-anchor" id="anchor-skills-bot" style="position:absolute;left:0;right:0;top:84%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <div class="deck-sticky">
+        <div class="deck-top-bar">
+          <div>
+            <p class="mono-tag section-kicker">04 // TECHNICAL ARSENAL &middot; SCROLL FORWARD</p>
+            <h2 class="display-h2 deck-title propagande-heading">SKILLS</h2>
+          </div>
+          <div class="deck-progress">
+            <span class="mono-tag deck-counter" id="skills-counter">01 / 04</span>
+            <div class="deck-dots" id="skills-dots" role="tablist" aria-label="Skill groups"></div>
+          </div>
+        </div>
+
+        <div class="forward-stage" id="skills-stage">
+          <!-- 4 .z-card layers injected from data.js -->
+        </div>
+
+        <p class="mono-tag deck-scroll-hint">SCROLL FORWARD THROUGH STACK &middot; CLICK DOTS TO JUMP</p>
+      </div>
+    </section>
+
+    <!-- 05 // CERTIFICATIONS — Z-DEPTH FLY-FORWARD DECK (BEIGE #f1eee6) -->
+    <section id="certifications" class="forward-deck-section certs-deck section-beige" data-deck-id="certs" data-cursor-theme="light">
+      <!-- Outer-section thread anchors so line weaves wide across the full 350vh runway -->
+      <span class="thread-outer-anchor" id="anchor-certs-top" style="position:absolute;left:0;right:0;top:18%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <span class="thread-outer-anchor" id="anchor-certs-bot" style="position:absolute;left:0;right:0;top:84%;height:2px;pointer-events:none;" aria-hidden="true"></span>
+      <div class="deck-sticky">
+        <div class="deck-top-bar">
+          <div>
+            <p class="mono-tag section-kicker">05 // CREDENTIALS &amp; COURSEWORK &middot; SCROLL FORWARD</p>
+            <h2 class="display-h2 deck-title propagande-heading">CERTIFICATIONS</h2>
+          </div>
+          <div class="deck-progress">
+            <span class="mono-tag deck-counter" id="certs-counter">01 / 06</span>
+            <div class="deck-dots" id="certs-dots" role="tablist" aria-label="Certifications"></div>
+          </div>
+        </div>
+
+        <div class="forward-stage" id="certs-stage">
+          <!-- 6 .z-card-beige layers injected from data.js -->
+        </div>
+
+        <p class="mono-tag deck-scroll-hint">SCROLL FORWARD THROUGH CREDENTIALS &middot; CLICK DOTS TO JUMP</p>
+      </div>
+    </section>
+
+    <!-- 06 // EXPERIENCE & HANDS-ON TRAINING (DARK #050505) -->
+    <section id="experience" class="section-dark exp-section" data-cursor-theme="dark">
+      <div class="section-container">
+        <p class="mono-tag section-kicker">06 // INTERNSHIPS &amp; HANDS-ON TRAINING</p>
+        <h2 class="display-h2 propagande-heading" data-thread-anchor="exp-head" data-anchor-x="0.72" data-anchor-y="0.5">
+          FIELD <em class="sig-inline">experience.</em>
+        </h2>
+
+        <div class="hobbies-grid exp-grid" id="experience-grid">
+          <!-- 4 animated hairline cards injected from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 // CONTACT & END OF THE THREAD (DARK #050505) -->
+    <section id="contact" class="section-dark contact-section" data-cursor-theme="dark">
+      <div class="section-container contact-container">
+        <p class="mono-tag section-kicker contact-kicker">07 // END OF THE THREAD</p>
+        <h2 class="display-h2 contact-heading propagande-heading">
+          HAVE A PROJECT<br />WORTH <em class="sig-inline">untangling?</em>
+        </h2>
+
+        <!-- Interactive Red Knot Stage -->
+        <div class="knot-stage" id="knot-stage">
+          <svg id="knot-svg" class="knot-svg" viewBox="0 0 640 220" aria-hidden="true" data-thread-anchor="knot-top" data-anchor-x="0.5" data-anchor-y="0">
+            <path id="knot-tangle" class="knot-tangle"
+              d="M 320 0 C 320 34, 210 38, 224 94 C 238 148, 412 46, 422 108 C 430 162, 232 168, 250 108 C 266 54, 392 128, 344 172 C 324 190, 320 184, 320 212" />
+            <path id="knot-straight" class="knot-straight" d="M 320 0 L 320 212" />
+          </svg>
+
+          <button type="button" id="knot-handle" class="knot-handle" aria-expanded="false" aria-controls="contact-reveal">
+            <span class="handle-ring" aria-hidden="true"></span>
+            <span id="knot-handle-label" class="mono-tag">PULL TO UNTANGLE</span>
+          </button>
+        </div>
+
+        <!-- Expandable Contact Reveal -->
+        <div id="contact-reveal" class="contact-reveal" aria-hidden="true">
+          <div class="contact-cards">
+            <button type="button" class="c-card" id="copy-email-card">
+              <span class="mono-tag c-label">EMAIL</span>
+              <strong id="copy-email-val">mahalakshmi.rajkumar2006@gmail.com</strong>
+              <span class="mono-tag c-action" id="copy-email-hint">CLICK TO COPY &rarr;</span>
+            </button>
+            <a class="c-card" href="https://www.linkedin.com/in/mahalakshmi-r-05737739a/" target="_blank" rel="noopener noreferrer">
+              <span class="mono-tag c-label">LINKEDIN</span>
+              <strong>mahalakshmi-r</strong>
+              <span class="mono-tag c-action">CONNECT &nearr;</span>
+            </a>
+            <a class="c-card" href="https://github.com/mahalakshmirajkumar006" target="_blank" rel="noopener noreferrer">
+              <span class="mono-tag c-label">GITHUB</span>
+              <strong>mahalakshmirajkumar006</strong>
+              <span class="mono-tag c-action">REPOS &nearr;</span>
+            </a>
+            <div class="c-card c-card-static">
+              <span class="mono-tag c-label">LOCATION</span>
+              <strong>Tamil Nadu, India</strong>
+              <span class="mono-tag c-action">VLSI &middot; SEMICONDUCTOR</span>
+            </div>
+          </div>
+
+          <form id="quick-contact-form" class="quick-form" novalidate>
+            <div class="quick-row">
+              <label class="q-field">
+                <span class="mono-tag">YOUR NAME</span>
+                <input type="text" id="cf-name" placeholder="Enter your name" required />
+              </label>
+              <label class="q-field">
+                <span class="mono-tag">YOUR EMAIL</span>
+                <input type="email" id="cf-email" placeholder="you@company.com" required />
+              </label>
+            </div>
+            <label class="q-field">
+              <span class="mono-tag">MESSAGE</span>
+              <textarea id="cf-msg" rows="3" placeholder="Tell me about the VLSI role, internship, or collaboration..." required></textarea>
+            </label>
+            <div class="quick-actions">
+              <button type="submit" class="send-signal-btn" id="send-signal-btn">SEND SIGNAL &nearr;</button>
+              <button type="button" class="resume-outline-btn" id="open-resume-contact">DOWNLOAD RESUME &darr;</button>
+            </div>
+            <p class="mono-tag form-status" id="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <footer class="footer-bottom">
+          <div class="footer-avail">
+            <span class="avail-dot" aria-hidden="true"></span>
+            <span class="mono-tag">AVAILABLE FOR INTERNSHIPS &amp; VLSI ROLES &middot; TAMIL NADU, INDIA</span>
+          </div>
+          <div class="footer-right">
+            <span class="mono-tag">&copy; 2026 MAHALAKSHMI R</span>
+            <button type="button" id="back-to-top" class="mono-tag back-top-btn">BACK TO TOP &uarr;</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       PROJECT DETAIL MODAL
+       ========================================================= -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pm-title" aria-hidden="true">
+    <div class="modal-card" id="project-modal-card">
+      <div class="modal-top">
+        <span class="mono-tag modal-kicker" id="pm-kicker">PATENT 01 &middot; PROJECT 01</span>
+        <button type="button" class="modal-close" id="pm-close">CLOSE [ESC]</button>
+      </div>
+      <h2 id="pm-title">MOTOSURE AI</h2>
+      <p class="modal-sub" id="pm-sub"></p>
+      <div class="modal-visual" id="pm-visual"></div>
+      <div class="modal-grid">
+        <div>
+          <span class="mono-tag modal-sec-label">ARCHITECTURE &amp; HIGHLIGHTS</span>
+          <p class="modal-desc" id="pm-desc"></p>
+          <ul class="modal-list" id="pm-list"></ul>
+        </div>
+        <div>
+          <span class="mono-tag modal-sec-label">TECH STACK / DOMAIN</span>
+          <div class="pill-row" id="pm-tags"></div>
+          <p class="modal-note" id="pm-note"></p>
+        </div>
+      </div>
+      <div class="modal-footer-actions">
+        <button type="button" class="modal-next-btn" id="pm-next">NEXT PROJECT &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RESUME MODAL
+       ========================================================= -->
+  <div id="resume-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rm-title" aria-hidden="true">
+    <div class="modal-card resume-modal-card" data-cursor-theme="light">
+      <div class="modal-top">
+        <span class="mono-tag modal-kicker">CURRICULUM VITAE &middot; 2026</span>
+        <div class="resume-top-btns">
+          <button type="button" class="resume-print-btn" id="resume-print-btn">PRINT / SAVE PDF</button>
+          <button type="button" class="modal-close" id="rm-close">CLOSE [ESC]</button>
+        </div>
+      </div>
+      <div class="resume-sheet" id="resume-sheet">
+        <div class="rs-head">
+          <div>
+            <h2 id="rm-title">MAHALAKSHMI R</h2>
+            <p class="rs-role">Electronics &amp; Communication Engineering Student | Aspiring VLSI Engineer</p>
+          </div>
+          <div class="rs-contact">
+            <p>mahalakshmi.rajkumar2006@gmail.com</p>
+            <p>Tamil Nadu, India</p>
+            <p>linkedin.com/in/mahalakshmi-r-05737739a</p>
+            <p>github.com/mahalakshmirajkumar006</p>
+          </div>
+        </div>
+        <div class="rs-sec">
+          <h3>PROFESSIONAL SUMMARY</h3>
+          <p>Third-year B.E. Electronics &amp; Communication Engineering student at K. Ramakrishnan College of Technology with a strong focus on VLSI Design, Semiconductor Technology, Embedded Systems, IoT, and Biomedical Sensing. Author of three published patent innovations and recipient of two First Place technical symposium awards.</p>
+        </div>
+        <div class="rs-sec">
+          <h3>INTERNSHIPS &amp; EXPERIENCE</h3>
+          <div id="rs-exp"></div>
+        </div>
+        <div class="rs-sec">
+          <h3>PATENTS &amp; PROJECTS</h3>
+          <div id="rs-proj"></div>
+        </div>
+        <div class="rs-sec">
+          <h3>EDUCATION, ACHIEVEMENTS &amp; CERTIFICATIONS</h3>
+          <div id="rs-edu"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
